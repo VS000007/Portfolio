@@ -24,6 +24,15 @@ export default function App() {
     };
   }, []);
 
+  // The globe is fully covered during the journey, so don't render it then
+  useEffect(() => {
+    if (stage === 'journey') {
+      sceneRef.current?.pause();
+    } else {
+      sceneRef.current?.resume();
+    }
+  }, [stage]);
+
   const handleBegin = () => {
     setStage('journey');
   };
