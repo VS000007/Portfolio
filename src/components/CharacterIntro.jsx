@@ -6,12 +6,9 @@ import {
   Pause,
   Play,
   RotateCcw,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { VarnitGuideRig } from './VarnitGuideRig';
 import { DetailModal } from './DetailModal';
-import { sound } from '../audio/SoundManager';
 
 /**
  * True Continuous Side-Scrolling Open-World Portfolio Engine
@@ -32,7 +29,6 @@ export function CharacterIntro({ profile, chapters, onExitToGlobe }) {
   const [isWalking, setIsWalking] = useState(false);
   const [walkDir, setWalkDir] = useState(1);
   const [autoPlay, setAutoPlay] = useState(true);
-  const [soundOn, setSoundOn] = useState(sound.isEnabled());
   const [displayedText, setDisplayedText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [openDeckId, setOpenDeckId] = useState(null);
@@ -186,7 +182,6 @@ export function CharacterIntro({ profile, chapters, onExitToGlobe }) {
     const timer = setInterval(() => {
       i++;
       setDisplayedText(text.slice(0, i));
-      if (text[i - 1] !== ' ') sound.typeTick();
       if (i >= text.length) {
         clearInterval(timer);
         setIsTyping(false);
@@ -333,18 +328,6 @@ export function CharacterIntro({ profile, chapters, onExitToGlobe }) {
         </nav>
 
         <div className="world-controls">
-          <button
-            className={`hud-btn ${soundOn ? 'btn-auto-on' : ''}`}
-            onClick={() => {
-              const next = !soundOn;
-              setSoundOn(next);
-              sound.setEnabled(next);
-            }}
-            title="Toggle music & typing sounds"
-          >
-            {soundOn ? <Volume2 size={14} strokeWidth={2.8} /> : <VolumeX size={14} strokeWidth={2.8} />}
-            {soundOn ? 'Sound: ON' : 'Sound: OFF'}
-          </button>
           <button
             className={`hud-btn ${autoPlay ? 'btn-auto-on' : ''}`}
             onClick={() => setAutoPlay((v) => !v)}
