@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { PROFILE, STORY_CHAPTERS } from './data/portfolioData';
 import { PlanetScene } from './scene/PlanetScene';
 import { CharacterIntro } from './components/CharacterIntro';
+import { sound } from './SoundManager';
 
 export default function App() {
   const containerRef = useRef(null);
@@ -34,6 +35,7 @@ export default function App() {
   }, [stage]);
 
   const handleBegin = () => {
+    sound.start(); // browsers only allow sound after a click
     setStage('journey');
   };
 
