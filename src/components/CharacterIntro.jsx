@@ -6,8 +6,6 @@ import {
   Pause,
   Play,
   RotateCcw,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { VarnitGuideRig } from './VarnitGuideRig';
 import { DetailModal } from './DetailModal';
@@ -31,7 +29,6 @@ export function CharacterIntro({ profile, chapters, onExitToGlobe }) {
   const [isWalking, setIsWalking] = useState(false);
   const [walkDir, setWalkDir] = useState(1);
   const [autoPlay, setAutoPlay] = useState(true);
-  const [voiceOn, setVoiceOn] = useState(false);
   const [displayedText, setDisplayedText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [openDeckId, setOpenDeckId] = useState(null);
@@ -170,21 +167,6 @@ export function CharacterIntro({ profile, chapters, onExitToGlobe }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [openDeckId, chapters.length]);
-
-  // Optional spoken narration
-  useEffect(() => {
-    if (!voiceOn || isWalking || openDeckId || !chapter) {
-      window.speechSynthesis?.cancel();
-      return;
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(chapter.dialogue);
-      utter.rate = 0.96;
-      window.speechSynthesis.speak(utter);
-    }
-    return () => window.speechSynthesis?.cancel();
-  }, [voiceOn, isWalking, openDeckId, chapter]);
 
   // Typewriter narration synced with Varnit's lip-sync mouth
   useEffect(() => {
@@ -346,14 +328,6 @@ export function CharacterIntro({ profile, chapters, onExitToGlobe }) {
         </nav>
 
         <div className="world-controls">
-          <button
-            className={`hud-btn ${voiceOn ? 'btn-auto-on' : ''}`}
-            onClick={() => setVoiceOn((v) => !v)}
-            title="Toggle spoken guide voice"
-          >
-            {voiceOn ? <Volume2 size={14} strokeWidth={2.8} /> : <VolumeX size={14} strokeWidth={2.8} />}
-            {voiceOn ? 'Voice: ON' : 'Voice'}
-          </button>
           <button
             className={`hud-btn ${autoPlay ? 'btn-auto-on' : ''}`}
             onClick={() => setAutoPlay((v) => !v)}
