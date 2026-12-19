@@ -804,6 +804,20 @@ export class PlanetScene {
     this.renderer.render(this.scene, this.camera);
   };
 
+  // Stop rendering while the globe is hidden behind the walking world (saves GPU/CPU)
+  pause() {
+    if (this._paused) return;
+    this._paused = true;
+    cancelAnimationFrame(this._raf);
+  }
+
+  resume() {
+    if (!this._paused) return;
+    this._paused = false;
+    this.clock.getDelta(); // discard the time spent paused
+    this._animate();
+  }
+
   dispose() {
     cancelAnimationFrame(this._raf);
     window.removeEventListener('resize', this._onResize);
